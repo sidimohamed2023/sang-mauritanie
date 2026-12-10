@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 /** Rafraîchit la session Supabase à chaque requête, pour que la connexion n'expire pas en cours de visite. */
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   let reponse = NextResponse.next({ request });
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
