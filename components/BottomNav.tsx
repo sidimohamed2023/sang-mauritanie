@@ -20,7 +20,10 @@ export default function BottomNav() {
     >
       <ul className="mx-auto grid max-w-[480px] grid-cols-3">
         {ONGLETS.map(({ href, label, Icone }) => {
-          const actif = href === "/" ? chemin === "/" : chemin.startsWith(href);
+          const actif =
+            href === "/"
+              ? chemin === "/"
+              : chemin.startsWith(href) || (href === "/inscription" && chemin.startsWith("/profil"));
           return (
             <li key={href}>
               <Link

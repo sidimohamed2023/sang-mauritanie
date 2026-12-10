@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import BottomNav from "@/components/BottomNav";
+import HeaderCompte from "@/components/HeaderCompte";
 import { Logo } from "@/components/Icons";
 import "./globals.css";
 
@@ -20,11 +21,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr" dir="ltr">
       <body className="min-h-dvh font-sans antialiased">
         <div className="mx-auto max-w-[480px] px-5 pt-4 pb-28">
-          <header>
+          <header className="flex items-center justify-between">
             <Link href="/" className="inline-flex min-h-12 items-center gap-3">
               <Logo />
               <span className="text-lg font-medium">Sang Mauritanie</span>
             </Link>
+            <HeaderCompte />
           </header>
 
           <main>{children}</main>

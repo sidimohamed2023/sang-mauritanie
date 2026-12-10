@@ -1,4 +1,5 @@
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { createBrowserClient } from "@supabase/ssr";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 export type Donneur = {
   id: string;
@@ -20,7 +21,11 @@ export type Demande = {
 
 let client: SupabaseClient | null = null;
 
-/** Client créé à la demande, pour que `npm run build` passe même sans variables d'environnement. */
+/**
+ * Client Supabase du navigateur. La session (cookies) est envoyée avec chaque requête,
+ * ce qui permet aux règles RLS de reconnaître l'utilisateur connecté.
+ * Créé à la demande, pour que `npm run build` passe même sans variables d'environnement.
+ */
 export function getSupabase(): SupabaseClient {
   if (!client) {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -28,7 +33,7 @@ export function getSupabase(): SupabaseClient {
     if (!url || !cle) {
       throw new Error("Variables Supabase manquantes : copiez .env.example vers .env.local.");
     }
-    client = createClient(url, cle, { auth: { persistSession: false } });
+    client = createBrowserClient(url, cle);
   }
   return client;
 }

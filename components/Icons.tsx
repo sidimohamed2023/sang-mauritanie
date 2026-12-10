@@ -145,6 +145,24 @@ export function IconePlus(props: Props) {
   );
 }
 
+export function IconeEnveloppe(props: Props) {
+  return (
+    <Icone {...props}>
+      <rect x="3" y="5.5" width="18" height="13" rx="2" />
+      <path d="M3.5 7l8.5 6 8.5-6" />
+    </Icone>
+  );
+}
+
+export function IconeUtilisateur(props: Props) {
+  return (
+    <Icone {...props}>
+      <circle cx="12" cy="8.5" r="3.75" />
+      <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+    </Icone>
+  );
+}
+
 export function IconeMoins(props: Props) {
   return (
     <Icone {...props}>

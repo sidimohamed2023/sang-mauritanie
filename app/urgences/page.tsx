@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import RequestCard from "@/components/RequestCard";
 import RequestForm from "@/components/RequestForm";
 import { IconePlus } from "@/components/Icons";
@@ -11,6 +12,7 @@ import { getSupabase, type Demande } from "@/lib/supabase";
 const QUARANTE_HUIT_HEURES = 48 * 60 * 60 * 1000;
 
 export default function UrgencesPage() {
+  const router = useRouter();
   const [demandes, setDemandes] = useState<Demande[]>([]);
   const [filtre, setFiltre] = useState("");
   const [chargement, setChargement] = useState(true);
@@ -46,6 +48,31 @@ export default function UrgencesPage() {
     if (!formOuvert) charger();
   }, [charger, formOuvert]);
 
+  /** Publier demande d'être connecté : sinon, passage par la page de connexion puis retour ici. */
+  const ouvrirFormulaire = useCallback(async () => {
+    setConfirmation(false);
+    try {
+      const {
+        data: { session },
+      } = await getSupabase().auth.getSession();
+      if (!session) {
+        router.push(`/connexion?next=${encodeURIComponent("/urgences?publier=1")}`);
+        return;
+      }
+      setFormOuvert(true);
+    } catch {
+      setErreur("Impossible de vérifier votre connexion. Réessayez.");
+    }
+  }, [router]);
+
+  // Retour de la connexion avec « ?publier=1 » : on ouvre directement le formulaire.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("publier") === "1") {
+      router.replace("/urgences");
+      ouvrirFormulaire();
+    }
+  }, [ouvrirFormulaire, router]);
+
   if (formOuvert) {
     return (
       <RequestForm
@@ -67,10 +94,7 @@ export default function UrgencesPage() {
 
       <button
         type="button"
-        onClick={() => {
-          setConfirmation(false);
-          setFormOuvert(true);
-        }}
+        onClick={ouvrirFormulaire}
         className="mt-5 flex min-h-14 w-full items-center justify-center gap-2 rounded-[10px] bg-rouge text-lg font-medium text-white"
       >
         <IconePlus className="size-6" />

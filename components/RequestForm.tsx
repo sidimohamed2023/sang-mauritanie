@@ -48,7 +48,17 @@ export default function RequestForm({ onAnnuler, onPublie }: Props) {
 
     setEnvoi(true);
     try {
-      const { error } = await getSupabase().from("demandes").insert({
+      const supabase = getSupabase();
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      if (!session) {
+        setErreurGlobale("Votre session a expiré. Reconnectez-vous pour publier la demande.");
+        setEnvoi(false);
+        return;
+      }
+      const { error } = await supabase.from("demandes").insert({
+        user_id: session.user.id,
         hopital: hopital.trim(),
         ville,
         groupe_sanguin: groupe,
