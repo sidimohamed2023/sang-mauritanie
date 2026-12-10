@@ -1,0 +1,238 @@
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: radial-gradient(circle at 50% 0%, #14532d 0%, #052e16 70%);
+  color: #f0fdf4;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.app {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+button { font: inherit; cursor: pointer; border: none; }
+
+/* ---------- Menu / fin ---------- */
+.panel {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 32px 28px;
+  text-align: center;
+  backdrop-filter: blur(6px);
+}
+
+.logo { font-size: 64px; line-height: 1; }
+
+h1 { margin: 12px 0 8px; font-size: 36px; letter-spacing: 0.5px; }
+
+.subtitle { margin: 0 0 24px; color: #bbf7d0; line-height: 1.5; }
+
+.levels { display: flex; gap: 8px; margin-bottom: 20px; }
+
+.level {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #dcfce7;
+  border: 2px solid transparent;
+}
+.level.active { border-color: #facc15; background: rgba(250, 204, 21, 0.15); color: #fef9c3; }
+
+.play {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  background: #facc15;
+  color: #1a2e05;
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: 0 4px 0 #a16207;
+}
+.play:active { transform: translateY(2px); box-shadow: 0 2px 0 #a16207; }
+
+.secondary {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f0fdf4;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.row { display: flex; gap: 10px; margin-top: 8px; }
+
+.help {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  text-align: left;
+  font-size: 14px;
+  color: #bbf7d0;
+  line-height: 1.9;
+}
+
+kbd {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-family: inherit;
+  font-size: 12px;
+  color: #fff;
+}
+
+.final-score { font-size: 34px; font-weight: 800; margin: 12px 0 24px; }
+.final-score .dash { margin: 0 12px; opacity: 0.6; }
+.blue { color: #93c5fd; }
+.red { color: #fca5a5; }
+
+/* ---------- Jeu ---------- */
+.game {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 16px;
+}
+
+.scoreboard {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+  padding: 6px 14px;
+  font-weight: 800;
+}
+.scoreboard .team { font-size: 14px; letter-spacing: 1px; }
+.scoreboard .goals { font-size: 26px; min-width: 22px; text-align: center; }
+.scoreboard .sep { opacity: 0.5; }
+
+.clock {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.pitch-wrap { position: relative; }
+
+.pitch {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  touch-action: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 14px;
+}
+.overlay-box {
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+.overlay-box h2 { margin: 0 0 6px; font-size: 32px; }
+
+/* ---------- Contrôles tactiles ---------- */
+.touch-controls {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  touch-action: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .touch-controls { display: flex; }
+}
+
+.joystick {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+.knob {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+
+.shoot {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #facc15;
+  color: #1a2e05;
+  font-weight: 900;
+  font-size: 22px;
+  box-shadow: 0 5px 0 #a16207;
+  touch-action: none;
+}
+.shoot:active { transform: translateY(3px); box-shadow: 0 2px 0 #a16207; }
+
+/* Téléphone en paysage : on gagne de la place */
+@media (max-height: 500px) and (orientation: landscape) {
+  .app { padding: 6px; }
+  .game {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: calc((100vh - 60px) * 980 / 640);
+  }
+  .touch-controls {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    pointer-events: none;
+  }
+  .touch-controls > * { pointer-events: auto; opacity: 0.85; }
+}
