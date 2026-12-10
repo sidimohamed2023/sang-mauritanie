@@ -1,0 +1,17 @@
+# dépendances
+/node_modules
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# variables d'environnement : seul .env.example est committé
+.env*
+!.env.example
+
+# divers
+.DS_Store
+npm-debug.log*
+.vercel
