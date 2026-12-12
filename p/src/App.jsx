@@ -1,18 +1,8 @@
 import { useEffect, useState } from 'react'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
-import TicTacToe from './games/TicTacToe.jsx'
-import Memory from './games/Memory.jsx'
-import Snake from './games/Snake.jsx'
-import GuessNumber from './games/GuessNumber.jsx'
+import { GAMES, CATEGORIES } from './games/index.js'
 import { getBest } from './lib/scores.js'
-
-export const GAMES = [
-  { id: 'morpion', name: 'Morpion', emoji: '⭕', desc: 'Alignez trois symboles contre l\'ordinateur ou un ami.', tag: '1-2 joueurs', component: TicTacToe },
-  { id: 'memory', name: 'Memory', emoji: '🃏', desc: 'Retournez les cartes et retrouvez toutes les paires.', tag: 'Mémoire', component: Memory, bestKey: 'memory', bestLabel: 'coups' },
-  { id: 'snake', name: 'Snake', emoji: '🐍', desc: 'Guidez le serpent, mangez les pommes, ne touchez pas les murs.', tag: 'Arcade', component: Snake, bestKey: 'snake', bestLabel: 'pts' },
-  { id: 'devine', name: 'Devine le nombre', emoji: '🔢', desc: 'Trouvez le nombre secret entre 1 et 100.', tag: 'Logique', component: GuessNumber, bestKey: 'guess', bestLabel: 'essais' },
-]
 
 function currentGame() {
   const id = window.location.hash.replace('#', '')
@@ -21,6 +11,7 @@ function currentGame() {
 
 export default function App() {
   const [game, setGame] = useState(currentGame)
+  const [cat, setCat] = useState('Tous')
 
   useEffect(() => {
     const onHash = () => {
@@ -32,6 +23,7 @@ export default function App() {
   }, [])
 
   const Game = game?.component
+  const list = cat === 'Tous' ? GAMES : GAMES.filter((g) => g.cat === cat)
 
   return (
     <>
@@ -59,14 +51,23 @@ export default function App() {
               <p>Des jeux classiques, rapides et gratuits. Directement dans votre navigateur, sur ordinateur comme sur mobile.</p>
             </section>
 
+            <div className="chips">
+              {CATEGORIES.map((c) => (
+                <button key={c} className={`chip ${cat === c ? 'active' : ''}`} onClick={() => setCat(c)}>
+                  {c}
+                  <span>{c === 'Tous' ? GAMES.length : GAMES.filter((g) => g.cat === c).length}</span>
+                </button>
+              ))}
+            </div>
+
             <section className="games-grid">
-              {GAMES.map((g) => {
+              {list.map((g) => {
                 const best = g.bestKey ? getBest(g.bestKey) : null
                 return (
                   <a key={g.id} href={`#${g.id}`} className="game-card">
                     <div className="game-card-top">
                       <span className="game-card-emoji">{g.emoji}</span>
-                      <span className="tag">{g.tag}</span>
+                      <span className="tag">{g.cat}</span>
                     </div>
                     <h3>{g.name}</h3>
                     <p>{g.desc}</p>
