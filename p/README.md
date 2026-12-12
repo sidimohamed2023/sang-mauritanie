@@ -1,6 +1,9 @@
-# Unizib
+# Unizib — Jeux
 
-Application React (Vite) au design blanc, simple et épuré.
+Application React (Vite) de jeux en ligne, design blanc et simple.
+
+Jeux : **Morpion** (contre l'ordinateur ou à 2), **Memory**, **Snake**, **Devine le nombre**.
+Les meilleurs scores sont gardés dans le navigateur.
 
 ## Lancer en local
 
@@ -9,13 +12,6 @@ npm install
 npm run dev
 ```
 
-## Construire
+## Déploiement
 
-```bash
-npm run build
-```
-
-## Déploiement Vercel
-
-Importer le dépôt sur Vercel — le framework **Vite** est détecté automatiquement
-(build : `npm run build`, dossier de sortie : `dist`).
+Vercel détecte Vite automatiquement (build : `npm run build`, sortie : `dist`).
